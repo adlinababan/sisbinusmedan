@@ -1,5 +1,7 @@
 # Kenalan dengan Sistem Informasi · BINUS @Medan
 
+Online: https://sisbinusmedan.vercel.app
+
 Materi slide singkat (±15 menit) untuk siswa SMA / calon mahasiswa, ditampilkan **sebelum bermain [SIstem City](https://sistem-city.vercel.app)**.
 
 ## Alur (15 slide)
