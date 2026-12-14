@@ -197,3 +197,99 @@ body.clean .hud,body.clean .bar,body.clean .tap{display:none}
 .city>div{gap:20px}
 .howto li{font-size:29px;padding-top:12px;padding-bottom:12px}
 .howto li::before{top:10px}
+
+/* ===== v2: kota 3D BINUS @Medan (binusmedan.vercel.app?embed) di belakang, slide menjadi panel kiri ===== */
+html,body{background:linear-gradient(#eef3ff,#dfe8fb)}
+.bg3d{position:fixed;inset:0;z-index:0;background:url(assets/kota.jpg) 78% 50%/auto 92% no-repeat,linear-gradient(#bfe1ff,#8fd0ff)}
+.bg3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.viewport{z-index:1;pointer-events:none}
+.stage .slide.on{pointer-events:auto}
+.slide{right:760px;padding:130px 70px 100px 96px;gap:26px;background:rgba(240,247,255,.94);backdrop-filter:blur(6px);border-radius:0 44px 44px 0;box-shadow:12px 0 40px rgba(23,58,134,.18)}
+.slide.go{right:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none}
+h2{font-size:58px;max-width:none}
+.kick{font-size:26px}
+.lead{font-size:34px}
+.banner{font-size:32px;padding:24px 32px}
+.note{font-size:29px}
+.quote{font-size:38px}
+/* 1 */
+.cover{padding:120px 70px 90px 96px}
+.cover .cv-city{display:none}
+.cv-text{flex:1}
+.cover h1{font-size:86px}
+.logo-big{height:104px}
+/* 2 */
+.prof{gap:46px}
+.prof .ph{width:330px;height:420px}
+.prof h2{font-size:50px}
+.row b{font-size:29px}.row span{font-size:25px}.row i{width:46px;height:46px}
+/* grid kartu: 2 kolom */
+.grid4{grid-template-columns:1fr 1fr;gap:20px}
+.card{padding:24px 26px;flex-direction:row;align-items:center;gap:20px}
+.card i{width:72px;height:72px;flex:none;padding:14px}
+.card b{font-size:31px}
+.grid4.tall .card{flex-direction:row;align-items:flex-start}
+.grid4.tall .card b{font-size:28px;display:block}
+.grid4.tall .card span{font-size:23px;display:block;margin-top:6px}
+.grid4.tall .card>b,.grid4.tall .card>span{flex:none}
+/* 4 */
+.what{gap:30px}
+.what h2{font-size:50px}
+.venn{width:400px}
+/* 5 */
+.vs{grid-template-columns:1fr 56px 1fr}
+.col{padding:30px 30px 34px}
+.col .tag{font-size:24px}
+.col b{font-size:38px}
+.col span{font-size:27px}
+.amp{font-size:70px}
+/* 6 & 13 */
+.city{padding-left:96px}
+.city .map{display:none}
+.city h2{font-size:52px}
+.steps10 li{font-size:27px;padding:10px 16px}
+/* 7: tiga langkah bersusun */
+.flow3{display:flex;flex-direction:column;gap:18px}
+.flow3 .arrow{display:none}
+.st{flex-direction:row;align-items:center;gap:22px;padding:22px 28px 22px 100px}
+.st .n{top:50%;left:24px;transform:translateY(-50%)}
+.st i{width:56px;height:56px;flex:none}
+.st b{font-size:38px;flex:0 0 270px}
+.st span{font-size:27px}
+/* 8 */
+.grid3{grid-template-columns:1fr 1fr;gap:18px}
+.tile{padding:20px 24px;display:grid;grid-template-columns:56px 1fr;column-gap:18px;row-gap:4px}
+.tile i{width:52px;height:52px;grid-row:span 2}
+.tile b{font-size:29px}.tile span{font-size:22px}
+/* 9 */
+.auto .bot-demo{display:none}
+.auto h2{font-size:80px}
+/* 11 */
+.grid5{grid-template-columns:1fr 1fr;gap:12px 18px}
+.pf{padding:12px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:16px;row-gap:0;align-items:center}
+.pf i{width:40px;height:40px;grid-row:span 2}
+.pf b{font-size:25px}.pf span{font-size:20px}
+/* 12 */
+.checks li{font-size:31px;padding:16px 24px}
+.checks i{width:46px;height:46px}
+/* 13 */
+.howto li{font-size:27px}
+/* 15 */
+.thanks{flex-direction:column;align-items:flex-start;justify-content:center}
+.thanks h1{font-size:104px}
+.qr img{width:200px;height:200px}
+/* tombol 3D di bilah atas */
+.hud button{margin-left:12px;border:0;border-radius:99px;padding:6px 14px;font:800 14px var(--body);background:var(--navy);color:#fff;cursor:pointer}
+.hud button.off{background:#d7e0f5;color:var(--navy)}
+.bg3d iframe{pointer-events:none}
+.stage{position:absolute;left:50%;top:50%;transform-origin:center center}
+.grid4.tall .card{display:grid;grid-template-columns:64px 1fr;column-gap:18px;row-gap:4px;align-items:start;padding:22px 24px}
+.grid4.tall .card i{width:64px;height:64px;grid-row:span 2;padding:12px}
+.grid4.tall .card b{font-size:27px}
+.grid4.tall .card span{font-size:22px;margin-top:0}
+.flow3{gap:14px}
+.st{padding:16px 26px 16px 100px}
+.st b{font-size:34px;flex:0 0 250px}
+.st span{font-size:25px}
+.checks{gap:12px}
+.checks li{font-size:29px;padding:13px 22px}

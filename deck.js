@@ -31,7 +31,7 @@
   var cur = -1;
   function fit() {
     var s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = 'scale(' + s + ')';
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
   addEventListener('resize', fit); fit();
 
@@ -46,7 +46,29 @@
     var n = slides[cur].querySelector('.notes');
     document.getElementById('notesbox').textContent = n ? n.textContent : '';
     if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
+    sendScene();
   }
+  // ---- kota 3D BINUS @Medan di belakang slide ----
+  var CITY = new URLSearchParams(location.search).get('city') || 'https://binusmedan.vercel.app/';
+  var frame = null, params = new URLSearchParams(location.search);
+  var want3d = !params.has('no3d') && innerWidth >= 900;
+  try { if (localStorage.getItem('sis_3d') === '0') want3d = false; } catch (e) {}
+  function sceneNow() { return (slides[cur] && slides[cur].dataset.scene) || 'kota'; }
+  function sendScene() { if (frame && frame.contentWindow) try { frame.contentWindow.postMessage({ scene: sceneNow() }, '*'); } catch (e) {} }
+  function set3d(on) {
+    var bg = document.getElementById('bg3d');
+    if (on && !frame) {
+      frame = document.createElement('iframe');
+      frame.title = 'Kota 3D BINUS @Medan'; frame.setAttribute('loading', 'eager'); frame.tabIndex = -1;
+      frame.src = CITY + '?embed&noremote&panel=0.62&shift=0.24&scene=' + sceneNow() + (params.get('q') ? '&q=' + params.get('q') : '');
+      // dunia 3D butuh beberapa detik untuk siap: kirim adegan beberapa kali
+      frame.onload = function () { [1500, 4000, 8000, 14000].forEach(function (t) { setTimeout(sendScene, t); }); };
+      bg.appendChild(frame);
+    } else if (!on && frame) { frame.remove(); frame = null; }
+    var b = document.getElementById('t3d'); if (b) b.classList.toggle('off', !on);
+    try { localStorage.setItem('sis_3d', on ? '1' : '0'); } catch (e) {}
+  }
+  document.getElementById('t3d').onclick = function () { set3d(!frame); this.blur(); };
   function next() { go(cur + 1); } function prev() { go(cur - 1); }
 
   addEventListener('keydown', function (e) {
@@ -58,6 +80,7 @@
     else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
     else if (k === 'n' || k === 'N') { var b = document.getElementById('notesbox'); b.hidden = !b.hidden; }
     else if (k === 'h' || k === 'H') document.body.classList.toggle('clean');
+    else if (k === 'k' || k === 'K') set3d(!frame);
     else if (k === 'g' || k === 'G') location.href = document.getElementById('playBtn').href;
     else if (/^[1-9]$/.test(k)) go(+k - 1);
   });
@@ -70,4 +93,5 @@
 
   var start = parseInt((location.hash || '').slice(1), 10);
   go(isNaN(start) ? 0 : start - 1);
+  set3d(want3d);
 })();

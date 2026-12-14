@@ -12,11 +12,12 @@
 <link rel="stylesheet" href="deck.css">
 </head>
 <body>
+<div class="bg3d" id="bg3d"></div>
 <div class="viewport" id="viewport">
 <main class="stage" id="stage">
 
 <!-- 1. COVER -->
-<section class="slide cover" data-label="Pembuka">
+<section class="slide cover" data-label="Pembuka" data-scene="kota">
   <div class="cv-text">
     <img class="logo-big" src="assets/logo-binus-medan.png" alt="BINUS University Medan">
     <div class="kick a">Kenalan dengan Prodi Sistem Informasi</div>
@@ -28,7 +29,7 @@
 </section>
 
 <!-- 2. NARASUMBER -->
-<section class="slide prof" data-label="Narasumber">
+<section class="slide prof" data-label="Narasumber" data-scene="kota">
   <img class="ph a" src="assets/narasumber.jpg" alt="Dr. Adli Abdillah Nababan">
   <div>
     <div class="kick a">Halo, kenalan dulu!</div>
@@ -43,7 +44,7 @@
 </section>
 
 <!-- 3. PEMANASAN -->
-<section class="slide" data-label="Pemanasan">
+<section class="slide" data-label="Pemanasan" data-scene="kota">
   <div class="kick a">Pemanasan</div>
   <h2 class="a">Hari ini kamu sudah memakai sistem informasi?</h2>
   <div class="grid4">
@@ -57,7 +58,7 @@
 </section>
 
 <!-- 4. APA ITU SI -->
-<section class="slide what" data-label="Apa itu SI?">
+<section class="slide what" data-label="Apa itu SI?" data-scene="si">
   <div>
     <div class="kick a">Apa itu Sistem Informasi?</div>
     <h2 class="a">Memakai teknologi untuk memecahkan masalah bisnis dan organisasi.</h2>
@@ -80,7 +81,7 @@
 </section>
 
 <!-- 5. BEDANYA -->
-<section class="slide" data-label="Bedanya?">
+<section class="slide" data-label="Bedanya?" data-scene="cs">
   <div class="kick a">Sering ditanya</div>
   <h2 class="a">Bedanya dengan Ilmu Komputer?</h2>
   <div class="vs">
@@ -93,7 +94,7 @@
 </section>
 
 <!-- 6. 10 GEDUNG -->
-<section class="slide city" data-label="Satu pesanan">
+<section class="slide city" data-label="Satu pesanan" data-scene="si">
   <img class="map a" src="assets/kota.jpg" alt="Peta SIstem City">
   <div>
     <div class="kick a">Cerita di SIstem City</div>
@@ -116,7 +117,7 @@
 </section>
 
 <!-- 7. CARA KERJA -->
-<section class="slide" data-label="Cara kerja">
+<section class="slide" data-label="Cara kerja" data-scene="si">
   <div class="kick a">Cara kerja seorang problem solver</div>
   <h2 class="a">Contoh: antrean kantin sekolah selalu panjang.</h2>
   <div class="flow3">
@@ -131,7 +132,7 @@
 </section>
 
 <!-- 8. YANG DIPELAJARI -->
-<section class="slide" data-label="Dipelajari">
+<section class="slide" data-label="Dipelajari" data-scene="si">
   <div class="kick a">Di kampus, kamu akan belajar</div>
   <h2 class="a">Apa saja yang dipelajari di Sistem Informasi?</h2>
   <div class="grid3">
@@ -146,7 +147,7 @@
 </section>
 
 <!-- 9. KEKHUSUSAN -->
-<section class="slide auto" data-label="Kekhususan">
+<section class="slide auto" data-label="Kekhususan" data-scene="si">
   <div>
     <div class="kick a">Kekhususan SI BINUS @Medan</div>
     <h2 class="a">Business Automation</h2>
@@ -166,7 +167,7 @@
 </section>
 
 <!-- 10. ERA AI -->
-<section class="slide" data-label="Era AI">
+<section class="slide" data-label="Era AI" data-scene="ai">
   <div class="kick a">Sistem Informasi di era AI</div>
   <h2 class="a">AI makin pintar. Lalu peran kita apa?</h2>
   <div class="grid4 tall">
@@ -180,7 +181,7 @@
 </section>
 
 <!-- 11. PROFIL LULUSAN -->
-<section class="slide" data-label="Profil lulusan">
+<section class="slide" data-label="Profil lulusan" data-scene="si">
   <div class="kick a">Setelah lulus, kamu bisa menjadi</div>
   <h2 class="a">10 profil lulusan Sistem Informasi</h2>
   <div class="grid5">
@@ -200,7 +201,7 @@
 </section>
 
 <!-- 12. COCOK UNTUKMU -->
-<section class="slide fit" data-label="Cocok?">
+<section class="slide fit" data-label="Cocok?" data-scene="kolab">
   <div class="kick a">Cek dirimu</div>
   <h2 class="a">Sistem Informasi cocok untukmu kalau…</h2>
   <ul class="checks">
@@ -215,7 +216,7 @@
 </section>
 
 <!-- 13. CARA MAIN -->
-<section class="slide city" data-label="Cara main">
+<section class="slide city" data-label="Cara main" data-scene="kota">
   <img class="map a" src="assets/kota.jpg" alt="Peta SIstem City">
   <div>
     <div class="kick a">Saatnya bermain · ±10 menit</div>
@@ -233,7 +234,7 @@
 </section>
 
 <!-- 14. AYO MAIN -->
-<section class="slide go" data-label="Ayo main">
+<section class="slide go" data-label="Ayo main" data-scene="kota">
   <img class="bg" src="assets/kota.jpg" alt="">
   <div class="go-card a">
     <div class="kick">SIstem City</div>
@@ -245,7 +246,7 @@
 </section>
 
 <!-- 15. TERIMA KASIH -->
-<section class="slide thanks" data-label="Terima kasih">
+<section class="slide thanks" data-label="Terima kasih" data-scene="penutup">
   <div>
     <img class="logo-big a" src="assets/logo-binus-medan.png" alt="BINUS University Medan">
     <h1 class="a">Terima kasih!</h1>
@@ -262,7 +263,7 @@
 </main>
 </div>
 
-<header class="hud" id="hud"><img src="assets/logo-binus-medan.png" alt=""><span>Sistem Informasi · BINUS @Medan</span><b id="hudLabel"></b></header>
+<header class="hud" id="hud"><img src="assets/logo-binus-medan.png" alt=""><span>Sistem Informasi · BINUS @Medan</span><button id="t3d" title="Tampilkan/sembunyikan kota 3D (K)">3D</button><b id="hudLabel"></b></header>
 <footer class="bar" id="bar"><div class="prog"><i id="prog"></i></div><span id="count"></span></footer>
 <div class="notesbox" id="notesbox" hidden></div>
 <nav class="tap"><button id="prevBtn" aria-label="Sebelumnya">‹</button><button id="nextBtn" aria-label="Berikutnya">›</button></nav>

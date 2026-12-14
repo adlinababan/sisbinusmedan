@@ -22,6 +22,12 @@ Materi slide singkat (±15 menit) untuk siswa SMA / calon mahasiswa, ditampilkan
 14. Tombol **Mulai SIstem City**
 15. Terima kasih + QR Instagram @sisbinusmedan, @adlinababan_, dan materi ini
 
+## Kota 3D di belakang slide
+Latar belakang slide adalah kota 3D kampus BINUS @Medan dari `binusmedan.vercel.app?embed` (tanpa panel). Setiap slide memindahkan kamera ke adegan tertentu (`data-scene`: kota, si, cs, ai, kolab, penutup).
+- **K** atau tombol **3D** di bilah atas: tampilkan/sembunyikan kota 3D (laptop lemah)
+- `?no3d`: tanpa kota 3D · `?q=low`: kualitas 3D rendah
+- Di layar kecil (HP) kota 3D tidak dimuat; gambar kota SIstem City dipakai sebagai latar.
+
 ## Kontrol
 - **← / →**, PageUp/PageDown, Spasi, Enter (clicker presentasi): pindah slide
 - **1–9** lompat ke slide · **Home/End** awal/akhir
