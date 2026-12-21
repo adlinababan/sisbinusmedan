@@ -41,9 +41,8 @@ Gambar kota diambil dari tampilan SIstem City.
 
 Situs statis tanpa proses build; cukup `python3 -m http.server` untuk mencoba lokal.
 
-## /dt — Digital Transformation + remote HP
-https://sisbinusmedan.vercel.app/dt — 35 slide "Transforming Business Processes with Digital Technology" (gambar dari PDF asli, tanpa perubahan).
-- Saat dibuka muncul QR + kode 4 huruf. Scan dengan HP → `/dt/remote?room=KODE`.
-- Remote HP: Berikutnya/Sebelumnya, pratinjau slide berikutnya, lompat ke slide, laser pointer (geser jari di gambar slide), layar hitam, timer, layar HP tetap menyala.
-- Laptop: ← → / Spasi / clicker, F layar penuh, B layar hitam, R tampilkan QR remote. `?noqr` tanpa QR di awal, `?local=1` uji coba antar-tab.
-- Realtime: Supabase Realtime broadcast (proyek SIstem City), kanal `dt-remote-KODE`.
+## Remote HP presenter
+- Saat presentasi dibuka, muncul QR + kode 4 huruf (tetap sama di laptop yang sama). Scan dengan HP → `/remote?room=KODE`; kotak QR tertutup otomatis saat HP tersambung.
+- Remote HP: Berikutnya/Sebelumnya, gambar slide sekarang & berikutnya, catatan pembicara, lompat ke slide, laser pointer (geser jari di gambar slide), layar hitam, timer, tombol **Buka SIstem City** di slide "Ayo main". Layar HP dijaga tetap menyala.
+- Laptop: **R** tampilkan QR remote (atau tombol "Remote HP" di bilah atas), **B** layar hitam. `?noqr` tanpa QR di awal, `?noremote` tanpa remote, `?local=1` uji coba antar-tab.
+- Realtime: Supabase Realtime broadcast (proyek SIstem City), kanal `sis-remote-KODE`. Label & catatan di HP dibaca langsung dari `index.html`; gambar kecil slide ada di `thumbs/` (perbarui bila isi slide berubah).

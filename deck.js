@@ -47,6 +47,7 @@
     document.getElementById('notesbox').textContent = n ? n.textContent : '';
     if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
     sendScene();
+    sendState();
   }
   // ---- kota 3D BINUS @Medan di belakang slide ----
   var CITY = new URLSearchParams(location.search).get('city') || 'https://binusmedan.vercel.app/';
@@ -71,6 +72,57 @@
   document.getElementById('t3d').onclick = function () { set3d(!frame); this.blur(); };
   function next() { go(cur + 1); } function prev() { go(cur - 1); }
 
+
+  // ---- remote HP presenter ----
+  var black = false, rt = null, linked = false, lastSeen = 0;
+  var ROOM = (params.get('room') || '').toUpperCase();
+  try { if (!ROOM) ROOM = localStorage.getItem('sis_room') || ''; } catch (e) {}
+  if (!/^[A-Z0-9]{4}$/.test(ROOM)) { var AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; ROOM = ''; for (var k = 0; k < 4; k++) ROOM += AB[Math.floor(Math.random() * AB.length)]; }
+  try { localStorage.setItem('sis_room', ROOM); } catch (e) {}
+  var remoteURL = location.origin + '/remote?room=' + ROOM;
+  var blackEl = document.createElement('div'); blackEl.className = 'blackout'; document.body.appendChild(blackEl);
+  var laserEl = document.createElement('div'); laserEl.className = 'laser'; document.body.appendChild(laserEl);
+  var rbox = document.createElement('div'); rbox.className = 'rbox'; rbox.hidden = true;
+  rbox.innerHTML = '<div class="rcard"><div class="rqr">' + (window.qrSVG ? window.qrSVG(remoteURL) : '') + '</div><div><h3>Remote HP Presenter</h3><p>Scan QR dengan HP, atau buka tautan di bawah lalu masukkan kode ini.</p><div class="rcode">' + ROOM + '</div><div class="rurl">' + remoteURL + '</div><div class="rst" id="rst">Menyambung…</div><div class="rkeys">Klik di mana saja atau tekan R untuk menutup · B layar hitam</div></div></div>';
+  document.body.appendChild(rbox);
+  rbox.onclick = function () { showBox(false); };
+  function showBox(v) { rbox.hidden = !v; }
+  var rbtn = document.createElement('button'); rbtn.id = 'rbtn'; rbtn.title = 'Remote HP (R)'; rbtn.innerHTML = '<i></i>Remote HP';
+  rbtn.onclick = function () { showBox(true); this.blur(); };
+  document.getElementById('t3d').insertAdjacentElement('afterend', rbtn);
+  function setBlack(v) { black = v; blackEl.classList.toggle('on', v); sendState(); }
+  function sendState() { if (rt) rt.send('state', { i: cur, n: slides.length, black: black }); }
+  function paintR() {
+    var phone = Date.now() - lastSeen < 120000, ok = linked && phone;
+    rbtn.classList.toggle('ok', ok);
+    rbtn.innerHTML = '<i></i>' + (ok ? 'HP terhubung' : 'Remote HP') + ' · ' + ROOM;
+    var st = document.getElementById('rst');
+    st.textContent = !linked ? 'Menyambung ke server…' : phone ? 'HP terhubung ✓' : 'Siap, menunggu HP…';
+    st.classList.toggle('ok', ok);
+  }
+  var lt = null;
+  function laser(p) {
+    if (p.off) { laserEl.classList.remove('on'); return; }
+    var W = innerWidth, H = innerHeight, sc = Math.min(W / 1920, H / 1080), w = 1920 * sc, h = 1080 * sc;
+    laserEl.style.left = ((W - w) / 2 + p.x * w) + 'px'; laserEl.style.top = ((H - h) / 2 + p.y * h) + 'px';
+    laserEl.classList.add('on'); clearTimeout(lt); lt = setTimeout(function () { laserEl.classList.remove('on'); }, 2500);
+  }
+  if (window.RT && !params.has('noremote')) {
+    rt = window.RT.connect('sis-remote-' + ROOM, function (ev, p) {
+      if (ev !== 'cmd') return;
+      lastSeen = Date.now(); paintR();
+      if (p.a === 'next') next();
+      else if (p.a === 'prev') prev();
+      else if (p.a === 'go') go(+p.i);
+      else if (p.a === 'black') setBlack(!black);
+      else if (p.a === 'ptr') laser(p);
+      else if (p.a === 'clean') document.body.classList.toggle('clean');
+      else if (p.a === 'play') location.href = document.getElementById('playBtn').href;
+      else if (p.a === 'hello') { showBox(false); sendState(); }
+    }, function (ok) { linked = ok; paintR(); if (ok) sendState(); });
+    setInterval(paintR, 15000); paintR();
+  } else rbtn.hidden = true;
+
   addEventListener('keydown', function (e) {
     var k = e.key;
     if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter' || k === 'ArrowDown') { e.preventDefault(); next(); }
@@ -82,6 +134,8 @@
     else if (k === 'h' || k === 'H') document.body.classList.toggle('clean');
     else if (k === 'k' || k === 'K') set3d(!frame);
     else if (k === 'g' || k === 'G') location.href = document.getElementById('playBtn').href;
+    else if (k === 'b' || k === 'B' || k === '.') setBlack(!black);
+    else if (k === 'r' || k === 'R' || (k === 'Escape' && !rbox.hidden)) showBox(rbox.hidden);
     else if (/^[1-9]$/.test(k)) go(+k - 1);
   });
   document.getElementById('nextBtn').onclick = next;
@@ -94,4 +148,5 @@
   var start = parseInt((location.hash || '').slice(1), 10);
   go(isNaN(start) ? 0 : start - 1);
   set3d(want3d);
+  if (rt && !params.has('noqr') && !params.has('embed')) showBox(true);
 })();
