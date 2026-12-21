@@ -49,7 +49,7 @@
     var isIntro = slides[cur].classList.contains('intro');
     document.body.classList.toggle('intro', isIntro);
     clearInterval(tourT); tourI = 0;
-    if (isIntro) tourT = setInterval(function () { tourI++; sendScene(); }, 6500);
+    if (isIntro) tourT = setInterval(function () { tourI++; sendScene(); }, 9000);
     sendScene();
     sendState();
   }
@@ -72,7 +72,7 @@
     if (on && !frame) {
       frame = document.createElement('iframe');
       frame.title = 'Kota 3D BINUS @Medan'; frame.setAttribute('loading', 'eager'); frame.tabIndex = -1;
-      frame.src = CITY + '?embed&noremote&panel=0.62&shift=' + shiftNow() + '&scene=' + sceneNow() + (params.get('q') ? '&q=' + params.get('q') : '');
+      frame.src = CITY + '?embed&noremote&prodi=si&panel=0.62&shift=' + shiftNow() + '&scene=' + sceneNow() + (params.get('q') ? '&q=' + params.get('q') : '');
       // dunia 3D butuh beberapa detik untuk siap: kirim adegan beberapa kali
       frame.onload = function () { [1500, 4000, 8000, 14000].forEach(function (t) { setTimeout(sendScene, t); }); };
       bg.appendChild(frame);

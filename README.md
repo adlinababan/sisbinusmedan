@@ -4,9 +4,9 @@ Online: https://sisbinusmedan.vercel.app
 
 Materi slide singkat (±15 menit) untuk siswa SMA / calon mahasiswa, ditampilkan **sebelum bermain [SIstem City](https://sistem-city.vercel.app)**.
 
-## Alur (19 slide)
+## Alur (22 slide)
 
-0. **Pembuka kota**: kota 3D BINUS @Medan tampil penuh layar, kamera berkeliling (kota → distrik prodi → kolaborasi), sambil peserta masuk
+0. **Pembuka kota**: kota 3D BINUS @Medan penuh layar, kamera bergantian antara kota dan distrik Sistem Informasi (label prodi lain disembunyikan: `prodi=si`)
 1. Judul: *SIstem City: Be the Problem Solver di Era AI*
 2. Narasumber
 3. Pemanasan: sistem informasi dalam keseharian
@@ -21,10 +21,13 @@ Materi slide singkat (±15 menit) untuk siswa SMA / calon mahasiswa, ditampilkan
 12. Kekhususan SI BINUS @Medan: Business Automation (RPA) · 4 tahun · S.Kom.
 13. SI di era AI
 14. 10 profil lulusan
-15. Cocok untukmu kalau…
-16. Cara main SIstem City
-17. Tombol **Mulai SIstem City**
-18. Terima kasih + QR
+15. Magang & kerja: 5 perusahaan magang terbanyak (grafik batang) + logo perusahaan yang mempekerjakan lulusan SI
+16. Prestasi mahasiswa: RAFATECH 2025, Makarapreneur 2026, IBPC 2026, FunDev 2026, Global Property 2.0 (IBC 2026)
+17. Cocok untukmu kalau…
+18. Cara main SIstem City
+19. Tombol **Mulai SIstem City**
+20. Refleksi setelah bermain: tahap permainan → profil lulusan & mata kuliah
+21. Terima kasih + QR
 
 Animasi analogi: SVG + CSS, satu putaran 10 detik, berulang selama slide tampil. Teks lengkap analogi ada di catatan pembicara (tampil di remote HP).
 
