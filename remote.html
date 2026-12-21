@@ -42,10 +42,12 @@ body.blk .pad img{opacity:.25}
 .nav{flex:none;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
 .nav button{border:0;border-radius:20px;padding:26px 0;font:700 21px Poppins,system-ui;color:#fff;background:#2f5fe8;box-shadow:0 6px 0 #1d3f8f}
 .nav .prev{background:#fff;color:#173a86;box-shadow:0 6px 0 #d7e0f5}
-.tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tools button{border:0;border-radius:14px;padding:13px 4px;font-size:13px;font-weight:800;background:#fff;color:#173a86;box-shadow:0 4px 0 #d7e0f5}
+.tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tools button{border:0;border-radius:14px;padding:11px 2px;font-size:12px;line-height:1.25;font-weight:800;background:#fff;color:#173a86;box-shadow:0 4px 0 #d7e0f5}
 .tools button.on{background:#ff3b3b;color:#fff;box-shadow:0 4px 0 #a92521}
 .tools button.dark.on{background:#1b2440;box-shadow:0 4px 0 #000}
+.tools button.full.on{background:#173a86;color:#fff;box-shadow:0 4px 0 #0e2560}
+.tools button em{display:block;font-style:normal;font-size:17px}
 button:active{transform:translateY(3px);box-shadow:none!important}
 button:disabled{opacity:.45}
 #grid{position:fixed;inset:0;z-index:10;background:#eef1fb;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
@@ -69,13 +71,13 @@ button:disabled{opacity:.45}
 <div class="nx"><img id="nxImg" alt=""><div><small>Berikutnya</small><b id="nxLabel">–</b></div></div>
 <div class="notes"><small>Catatan pembicara</small><p id="notes">–</p></div>
 <button class="play" id="playBtn" hidden>▶ Buka SIstem City di layar</button>
-<div class="tools"><button id="laserBtn">🔴 Laser</button><button id="blackBtn" class="dark">⬛ Layar hitam</button><button id="gridBtn">▦ Semua slide</button></div>
+<div class="tools"><button id="fullBtn" class="full"><em>⛶</em>Layar penuh</button><button id="laserBtn"><em>🔴</em>Laser</button><button id="blackBtn" class="dark"><em>⬛</em>Layar hitam</button><button id="gridBtn"><em>▦</em>Semua slide</button></div>
 <div class="nav"><button class="prev" id="prev">◀</button><button id="next">Berikutnya ▶</button></div>
 <div id="grid" hidden><header><b>Lompat ke slide</b><button id="closeGrid">Tutup</button></header><div class="cells" id="cells"></div></div>
 <script src="/rt.js"></script>
 <script>
 (function () {
-  var SL = [], N = 0, cur = -1, black = false, laserOn = false, rt = null, joined = false, gotState = false;
+  var SL = [], N = 0, cur = -1, black = false, full = false, laserOn = false, rt = null, joined = false, gotState = false;
   var $ = function (s) { return document.getElementById(s); };
   var q = new URLSearchParams(location.search);
   var saved = ''; try { saved = localStorage.getItem('sis_remote_room') || ''; } catch (e) {}
@@ -111,6 +113,7 @@ button:disabled{opacity:.45}
     $('prev').disabled = cur <= 0; $('next').disabled = cur >= N - 1;
     document.body.classList.toggle('blk', black);
     $('blackBtn').classList.toggle('on', black);
+    $('fullBtn').classList.toggle('on', full); $('fullBtn').lastChild.textContent = full ? 'Keluar penuh' : 'Layar penuh';
     $('laserBtn').classList.toggle('on', laserOn); document.body.classList.toggle('laser', laserOn);
     [].forEach.call(document.querySelectorAll('.cells button'), function (b) { b.classList.toggle('on', +b.dataset.i === cur); });
     if (ok && cur + 1 < N) new Image().src = thumb(cur + 1);
@@ -128,7 +131,7 @@ button:disabled{opacity:.45}
     if (rt) rt.close();
     joined = false; gotState = false; status();
     rt = window.RT.connect('sis-remote-' + room, function (ev, p) {
-      if (ev === 'state') { gotState = true; cur = p.i; black = !!p.black; paint(); status(); }
+      if (ev === 'state') { gotState = true; cur = p.i; black = !!p.black; full = !!p.full; paint(); status(); }
     }, function (ok) {
       joined = ok; status();
       clearInterval(helloT);
@@ -152,6 +155,7 @@ button:disabled{opacity:.45}
   $('room').onkeydown = function (e) { if (e.key === 'Enter') join(); };
   $('next').onclick = function () { move(1); };
   $('prev').onclick = function () { move(-1); };
+  $('fullBtn').onclick = function () { full = !full; paint(); cmd('fs'); };
   $('blackBtn').onclick = function () { black = !black; paint(); cmd('black'); };
   $('laserBtn').onclick = function () { laserOn = !laserOn; paint(); if (!laserOn) cmd('ptr', { off: true }); };
   $('gridBtn').onclick = function () { $('grid').hidden = false; var on = document.querySelector('.cells button.on'); if (on) on.scrollIntoView({ block: 'center', inline: 'nearest' }); };

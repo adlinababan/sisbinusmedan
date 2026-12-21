@@ -46,27 +46,39 @@
     var n = slides[cur].querySelector('.notes');
     document.getElementById('notesbox').textContent = n ? n.textContent : '';
     if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
+    var isIntro = slides[cur].classList.contains('intro');
+    document.body.classList.toggle('intro', isIntro);
+    clearInterval(tourT); tourI = 0;
+    if (isIntro) tourT = setInterval(function () { tourI++; sendScene(); }, 6500);
     sendScene();
     sendState();
   }
+  // tur kamera di slide pembuka: kota → tiap distrik → kota
+  var tourT = null, tourI = 0;
   // ---- kota 3D BINUS @Medan di belakang slide ----
   var CITY = new URLSearchParams(location.search).get('city') || 'https://binusmedan.vercel.app/';
   var frame = null, params = new URLSearchParams(location.search);
   var want3d = !params.has('no3d') && innerWidth >= 900;
   try { if (localStorage.getItem('sis_3d') === '0') want3d = false; } catch (e) {}
-  function sceneNow() { return (slides[cur] && slides[cur].dataset.scene) || 'kota'; }
-  function sendScene() { if (frame && frame.contentWindow) try { frame.contentWindow.postMessage({ scene: sceneNow() }, '*'); } catch (e) {} }
+  function sceneNow() {
+    var s = slides[cur]; if (!s) return 'kota';
+    if (s.dataset.tour) { var t = s.dataset.tour.split(','); return t[tourI % t.length]; }
+    return s.dataset.scene || 'kota';
+  }
+  function shiftNow() { return slides[cur] && slides[cur].classList.contains('intro') ? 0 : 0.24; }
+  function sendScene() { if (frame && frame.contentWindow) try { frame.contentWindow.postMessage({ scene: sceneNow(), shift: shiftNow(), panel: shiftNow() ? 0.62 : 0 }, '*'); } catch (e) {} }
   function set3d(on) {
     var bg = document.getElementById('bg3d');
     if (on && !frame) {
       frame = document.createElement('iframe');
       frame.title = 'Kota 3D BINUS @Medan'; frame.setAttribute('loading', 'eager'); frame.tabIndex = -1;
-      frame.src = CITY + '?embed&noremote&panel=0.62&shift=0.24&scene=' + sceneNow() + (params.get('q') ? '&q=' + params.get('q') : '');
+      frame.src = CITY + '?embed&noremote&panel=0.62&shift=' + shiftNow() + '&scene=' + sceneNow() + (params.get('q') ? '&q=' + params.get('q') : '');
       // dunia 3D butuh beberapa detik untuk siap: kirim adegan beberapa kali
       frame.onload = function () { [1500, 4000, 8000, 14000].forEach(function (t) { setTimeout(sendScene, t); }); };
       bg.appendChild(frame);
     } else if (!on && frame) { frame.remove(); frame = null; }
     var b = document.getElementById('t3d'); if (b) b.classList.toggle('off', !on);
+    document.body.classList.toggle('no3d', !frame);
     try { localStorage.setItem('sis_3d', on ? '1' : '0'); } catch (e) {}
   }
   document.getElementById('t3d').onclick = function () { set3d(!frame); this.blur(); };
@@ -91,7 +103,37 @@
   rbtn.onclick = function () { showBox(true); this.blur(); };
   document.getElementById('t3d').insertAdjacentElement('afterend', rbtn);
   function setBlack(v) { black = v; blackEl.classList.toggle('on', v); sendState(); }
-  function sendState() { if (rt) rt.send('state', { i: cur, n: slides.length, black: black }); }
+  function sendState() { if (rt) rt.send('state', { i: cur, n: slides.length, black: black, full: isFull() }); }
+  // ---- layar penuh (bisa dari HP) ----
+  // Browser hanya mengizinkan layar penuh setelah ada klik/tombol di laptop. Bila perintah dari HP ditolak,
+  // bilah atas/bawah tetap disembunyikan dan layar penuh aktif pada klik/tekan tombol berikutnya di laptop.
+  var fsArmed = false, toastT = null;
+  var toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl);
+  function toast(t, ms) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, ms || 4000); }
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function isFull() { return !!fsEl() || fsArmed; }
+  function enterFS() {
+    var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen;
+    if (!f) return Promise.reject();
+    try { return Promise.resolve(f.call(e)); } catch (x) { return Promise.reject(x); }
+  }
+  function toggleFull(remote) {
+    if (fsEl() || fsArmed) {
+      fsArmed = false; document.body.classList.remove('clean');
+      if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      sendState(); return;
+    }
+    document.body.classList.add('clean');
+    enterFS().then(function () { fsArmed = false; sendState(); }).catch(function () {
+      if (!remote) return;
+      fsArmed = true; sendState();
+      toast('Layar penuh dari HP: klik sekali di laptop atau tekan clicker', 7000);
+    });
+  }
+  function useArm() { if (fsArmed && !fsEl()) enterFS().then(function () { fsArmed = false; sendState(); }).catch(function () {}); }
+  addEventListener('pointerdown', useArm, true);
+  addEventListener('keydown', useArm, true);
+  document.addEventListener('fullscreenchange', function () { if (!fsEl()) document.body.classList.remove('clean'); sendState(); });
   function paintR() {
     var phone = Date.now() - lastSeen < 120000, ok = linked && phone;
     rbtn.classList.toggle('ok', ok);
@@ -117,6 +159,7 @@
       else if (p.a === 'black') setBlack(!black);
       else if (p.a === 'ptr') laser(p);
       else if (p.a === 'clean') document.body.classList.toggle('clean');
+      else if (p.a === 'fs') toggleFull(true);
       else if (p.a === 'play') location.href = document.getElementById('playBtn').href;
       else if (p.a === 'hello') { showBox(false); sendState(); }
     }, function (ok) { linked = ok; paintR(); if (ok) sendState(); });
@@ -129,7 +172,7 @@
     else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0);
     else if (k === 'End') go(slides.length - 1);
-    else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else if (k === 'f' || k === 'F') { fsArmed = false; toggleFull(false); }
     else if (k === 'n' || k === 'N') { var b = document.getElementById('notesbox'); b.hidden = !b.hidden; }
     else if (k === 'h' || k === 'H') document.body.classList.toggle('clean');
     else if (k === 'k' || k === 'K') set3d(!frame);

@@ -315,3 +315,129 @@ h2{font-size:58px;max-width:none}
 .rst.ok{background:#e1f6ea;color:#1b7f47}
 .rkeys{margin-top:12px;font-size:13px;color:#6a7593;font-weight:600}
 @media (max-width:700px){#rbtn{display:none}}
+
+/* ---- slide pembuka: kota 3D penuh layar ---- */
+.slide.intro{right:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;padding:0;justify-content:flex-end}
+.in-brand{position:absolute;left:56px;bottom:60px;display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:28px;padding:18px 30px 18px 20px;box-shadow:0 14px 40px rgba(23,58,134,.22);opacity:0;transform:translateY(20px);transition:opacity 1s 2.5s,transform 1s 2.5s}
+.in-brand img{height:74px}
+.in-brand span{font:800 30px var(--body);color:var(--navy)}
+.in-hint{position:absolute;right:60px;bottom:170px;font:800 24px var(--body);color:#fff;background:rgba(23,58,134,.55);border-radius:99px;padding:12px 26px;opacity:0;transition:opacity 1s 5s}
+.slide.intro.on .in-brand{opacity:1;transform:none}
+.slide.intro.on .in-hint{opacity:1;animation:inPulse 2.4s 6s ease-in-out infinite}
+@keyframes inPulse{50%{transform:translateX(8px)}}
+body.intro .hud,body.intro .bar{opacity:0;pointer-events:none}
+body.intro .tap{opacity:.35}
+body.clean .in-hint{display:none}
+.hud,.bar{transition:opacity .6s}
+/* tanpa 3D: foto kota bergerak pelan */
+body.intro.no3d .bg3d{background-size:auto 112%,auto;background-position:60% 50%,0 0;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{background-size:auto 128%,auto;background-position:90% 40%,0 0}}
+/* pesan kecil di laptop */
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:40;background:rgba(22,38,77,.94);color:#fff;font:700 18px var(--body);border-radius:14px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+
+/* ===== slide analogi SI vs CS (animasi SVG, satu putaran 10 detik) ===== */
+.slide.ana{gap:18px;padding-top:112px;padding-bottom:84px}
+.ana h2{font-size:54px}
+.ana-fig svg{display:block;width:100%;height:auto}
+.ana-svg text{font-family:var(--body)}
+.ana-svg .tc{font-weight:800;font-size:18px;fill:#fff}
+.ana-svg .tm{font-weight:800;font-size:17px;fill:#5b6b8f}
+.ana-svg .tb{font-weight:700;font-size:15px;fill:#16264d}
+.ana-svg .tx{font-weight:800;font-size:16px;fill:#173a86}
+.ana-svg .tw{font-weight:800;font-size:14px;fill:#fff}
+.ana-svg .tr{font-weight:800;font-size:15px;fill:#c43c35}
+.ana-svg .trx{font:700 36px var(--head);fill:#173a86}
+.ana-svg .trs{font:700 18px var(--head);fill:#173a86}
+.ana-svg .ts{font-weight:800;font-size:13px;fill:#5b6b8f}
+.ana-svg .tk{font:700 22px var(--head);fill:#5b4ee8}
+.ana-roles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.role{background:#fff;border-radius:22px;padding:16px 22px 18px;box-shadow:0 6px 0 var(--line);border-top:8px solid var(--c)}
+.role.si{--c:#f26b1d}.role.cs{--c:#2f80ed}
+.role b{display:block;font:800 25px var(--body);color:var(--c);margin-bottom:6px}
+.role ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.role li{font:600 22px/1.35 var(--body);color:#33405f;padding-left:24px;position:relative}
+.role li::before{content:"";position:absolute;left:4px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ana-note{font:700 26px/1.35 var(--body);color:var(--navy);background:#fff;border-radius:18px;padding:14px 24px;border-left:10px solid var(--orange);box-shadow:0 5px 0 var(--line)}
+.ana-note b{color:var(--orange2)}
+.ana-svg *{transform-box:fill-box;transform-origin:center}
+/* keadaan awal = sebelum animasi */
+.ana .f-sketch,.ana .a-plan,.ana .a-wall,.ana .b-pile,.ana .d-write{stroke-dasharray:100;stroke-dashoffset:100}
+.slide.ana.on .ana-svg{--T:10s}
+.slide.ana.on .bub{animation:aPop var(--T) infinite both;--t0:0%}
+.slide.ana.on .f-arm{animation:fSketch var(--T) infinite both;transform-origin:0% 100%}
+.slide.ana.on .f-sketch,.slide.ana.on .a-plan{animation:aDraw var(--T) infinite both}
+.slide.ana.on .a-wall{animation:aDraw2 var(--T) infinite both}
+.slide.ana.on .f-fill{animation:fFill var(--T) infinite both}
+.slide.ana.on .f-motif,.slide.ana.on .a-lbl,.slide.ana.on .a-flow{animation:fMotif var(--T) infinite both}
+.slide.ana.on .f-sw,.slide.ana.on .f-size{animation:fSw var(--T) infinite both}
+.slide.ana.on .a-walker{animation:aWalk var(--T) infinite both}
+.slide.ana.on .move{animation:aMove var(--T) infinite both}
+.slide.ana.on .c-card{animation:cCard var(--T) infinite both}
+.slide.ana.on .c-wheel{animation:cWheel 1.2s linear infinite}
+.slide.ana.on .c-needle{animation:cNeedle .32s ease-in-out infinite alternate}
+.slide.ana.on .c-cover{animation:cSew var(--T) infinite both;transform-origin:left center}
+.slide.ana.on .c-done,.slide.ana.on .p-well{animation:cDone var(--T) infinite both}
+.slide.ana.on .ok{animation:okPop var(--T) infinite both}
+.slide.ana.on .b-pile{animation:bPile var(--T) infinite both}
+.slide.ana.on .b-f0{animation:bF0 var(--T) infinite both}.slide.ana.on .b-f1{animation:bF1 var(--T) infinite both}.slide.ana.on .b-f2{animation:bF2 var(--T) infinite both}.slide.ana.on .b-f3{animation:bF3 var(--T) infinite both}.slide.ana.on .b-f4{animation:bF4 var(--T) infinite both}
+.ana .b-fl{transform-origin:center bottom}
+.slide.ana.on .b-roof{animation:bRoof var(--T) infinite both}
+.slide.ana.on .b-hook{animation:bHook 2.2s ease-in-out infinite alternate}
+.slide.ana.on .b-quake{animation:bQuake var(--T) infinite both}
+.slide.ana.on .b-q{animation:bQ var(--T) infinite both}
+.slide.ana.on .d-sym1{animation:dSym var(--T) infinite both}
+.slide.ana.on .d-sym2{animation:dSym2 var(--T) infinite both}
+.slide.ana.on .d-ring{animation:dRing var(--T) infinite both}
+.slide.ana.on .d-temp{animation:dTemp 1.4s ease-in-out infinite alternate;transform-origin:center bottom}
+.slide.ana.on .d-arm{animation:dArm var(--T) infinite both;transform-origin:0% 100%}
+.slide.ana.on .d-rx{animation:dRx var(--T) infinite both}
+.slide.ana.on .d-write{animation:dWrite var(--T) infinite both}
+.slide.ana.on .d-pt{animation:dPt var(--T) infinite both}
+.slide.ana.on .tk{animation:pTok var(--T) infinite both}
+.slide.ana.on .p-liq{animation:pLiq var(--T) infinite both}
+.slide.ana.on .p-bub circle{animation:pBub 1.5s ease-in infinite}
+.slide.ana.on .p-bug{animation:pBug var(--T) infinite both}
+.slide.ana.on .p-x{animation:pX var(--T) infinite both}
+.slide.ana.on .p-pill{animation:pPill var(--T) infinite both}
+.ana .move,.ana .c-done,.ana .ok,.ana .p-pill,.ana .p-well,.ana .p-bug,.ana .c-card,.ana .b-fl,.ana .b-roof{opacity:0}
+
+@keyframes aPop{0%{opacity:0;transform:scale(.6)}5%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes fSketch{0%,4%{transform:rotate(0)}8%{transform:rotate(-8deg)}12%{transform:rotate(4deg)}16%{transform:rotate(-6deg)}20%{transform:rotate(3deg)}24%,100%{transform:rotate(0)}}
+@keyframes aDraw{0%,3%{stroke-dashoffset:100;opacity:1}22%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes aDraw2{0%,14%{stroke-dashoffset:100;opacity:1}28%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes fFill{0%,22%{opacity:0}30%,92%{opacity:.9}98%,100%{opacity:0}}
+@keyframes fMotif{0%,28%{opacity:0}34%,92%{opacity:1}98%,100%{opacity:0}}
+@keyframes fSw{0%,8%{opacity:0;transform:scale(.3)}14%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes aWalk{0%,26%{offset-distance:0%;opacity:0}28%{opacity:1}40%{offset-distance:100%;opacity:1}44%,100%{offset-distance:100%;opacity:0}}
+@keyframes aMove{0%,37%{opacity:0;transform:translateX(0)}40%{opacity:1;transform:translateX(0)}54%{opacity:1;transform:translateX(112px)}58%,100%{opacity:0;transform:translateX(112px)}}
+@keyframes cCard{0%,50%{opacity:0;transform:translateY(-10px)}55%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes cWheel{to{transform:rotate(360deg)}}
+@keyframes cNeedle{to{transform:translateY(7px)}}
+@keyframes cSew{0%,56%{transform:scaleX(1)}84%,100%{transform:scaleX(0)}}
+@keyframes cDone{0%,84%{opacity:0;transform:scale(.4)}89%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes okPop{0%,88%{opacity:0;transform:scale(0)}91%{opacity:1;transform:scale(1.25)}93%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bPile{0%,54%{stroke-dashoffset:100}62%,100%{stroke-dashoffset:0}}
+@keyframes bF0{0%,60%{opacity:0;transform:scaleY(0)}65%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bF1{0%,63%{opacity:0;transform:scaleY(0)}68%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bF2{0%,66%{opacity:0;transform:scaleY(0)}71%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bF3{0%,69%{opacity:0;transform:scaleY(0)}74%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bF4{0%,72%{opacity:0;transform:scaleY(0)}77%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bRoof{0%,77%{opacity:0;transform:translateY(-14px)}80%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bHook{from{transform:translateX(-6px)}to{transform:translateX(10px)}}
+@keyframes bQuake{0%,80%{transform:none}81%{transform:translateX(-5px)}82%{transform:translateX(5px)}83%{transform:translateX(-5px)}84%{transform:translateX(4px)}85%{transform:translateX(-3px)}86%{transform:translateX(2px)}87%,100%{transform:none}}
+@keyframes bQ{0%,78%{opacity:0}80%,87%{opacity:1}89%,100%{opacity:0}}
+@keyframes dSym{0%,2%{opacity:0;transform:scale(.4)}7%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes dSym2{0%,7%{opacity:0;transform:scale(.4)}12%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes dRing{0%,12%{opacity:0;transform:scale(.5)}16%{opacity:1}24%{opacity:0;transform:scale(1.3)}25%,100%{opacity:0}}
+@keyframes dTemp{from{transform:scaleY(.6)}to{transform:scaleY(1)}}
+@keyframes dArm{0%,12%{transform:rotate(0)}16%,24%{transform:rotate(-14deg)}28%,100%{transform:rotate(0)}}
+@keyframes dRx{0%,24%{opacity:0;transform:translateY(10px)}28%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes dWrite{0%,28%{stroke-dashoffset:100}36%,100%{stroke-dashoffset:0}}
+@keyframes dPt{0%,92%{opacity:1}97%{opacity:.6}100%{opacity:1}}
+@keyframes pTok{0%,54%{opacity:0;transform:translateY(-10px)}58%{opacity:1;transform:none}68%{opacity:0;transform:translateY(70px)}100%{opacity:0;transform:translateY(70px)}}
+@keyframes pLiq{0%,56%{transform:translateY(80px)}74%,95%{transform:translateY(0)}100%{transform:translateY(80px)}}
+@keyframes pBub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-70px);opacity:0}}
+@keyframes pBug{0%,62%{opacity:0;transform:scale(.4)}66%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes pX{0%,70%{stroke-dasharray:70;stroke-dashoffset:70}75%,100%{stroke-dasharray:70;stroke-dashoffset:0}}
+@keyframes pPill{0%,76%{opacity:0;transform:scale(.3) rotate(-30deg)}81%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
