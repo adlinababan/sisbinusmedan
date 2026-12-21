@@ -16,13 +16,13 @@ window.RT.connect = function (topic, onEvent, onStatus) {
     return { send: function (ev, p) { bc.postMessage({ ev: ev, p: p || {} }); return true; }, isJoined: function () { return true; }, close: function () { bc.close(); } };
   }
   var url = C.SUPABASE_URL.replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(C.SUPABASE_KEY) + '&vsn=1.0.0';
-  var full = 'realtime:' + topic, ws = null, ref = 0, hb = null, joined = false, closed = false, retry = 1000;
-  onStatus = onStatus || function () {};
+  var full = 'realtime:' + topic, ws = null, ref = 0, hb = null, joined = false, closed = false, retry = 1000, rtT = null;
   function raw(m) { if (ws && ws.readyState === 1) { m.ref = String(++ref); ws.send(JSON.stringify(m)); return true; } return false; }
   function setJ(v) { if (joined !== v) { joined = v; onStatus(v); } }
   function open() {
-    if (closed) return;
-    try { ws = new WebSocket(url); } catch (e) { setTimeout(open, retry); return; }
+    if (closed || (ws && ws.readyState < 2)) return; // sudah ada koneksi aktif: jangan dobel
+    clearTimeout(rtT);
+    try { ws = new WebSocket(url); } catch (e) { rtT = setTimeout(open, retry); return; }
     ws.onopen = function () {
       retry = 1000;
       raw({ topic: full, event: 'phx_join', join_ref: '1', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false }, access_token: C.SUPABASE_KEY } });
@@ -34,15 +34,15 @@ window.RT.connect = function (topic, onEvent, onStatus) {
       else if (m.event === 'broadcast' && m.payload) onEvent(m.payload.event, m.payload.payload || {});
       else if (m.event === 'phx_error' || m.event === 'phx_close') setJ(false);
     };
-    ws.onclose = function () { clearInterval(hb); setJ(false); if (!closed) { setTimeout(open, retry); retry = Math.min(retry * 2, 10000); } };
+    ws.onclose = function () { clearInterval(hb); setJ(false); if (!closed) { clearTimeout(rtT); rtT = setTimeout(open, retry); retry = Math.min(retry * 2, 10000); } };
     ws.onerror = function () { try { ws.close(); } catch (x) {} };
   }
   // HP sering menidurkan websocket saat layar mati: sambung ulang saat aktif lagi
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && ws && ws.readyState > 1) open(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) open(); });
   open();
   return {
     send: function (ev, p) { return raw({ topic: full, event: 'broadcast', payload: { type: 'broadcast', event: ev, payload: p || {} } }); },
     isJoined: function () { return joined; },
-    close: function () { closed = true; clearInterval(hb); try { ws.close(); } catch (x) {} },
+    close: function () { closed = true; clearInterval(hb); clearTimeout(rtT); try { ws.close(); } catch (x) {} },
   };
 };
