@@ -23,18 +23,21 @@ window.RT.connect = function (topic, onEvent, onStatus) {
     if (closed || (ws && ws.readyState < 2)) return; // sudah ada koneksi aktif: jangan dobel
     clearTimeout(rtT);
     try { ws = new WebSocket(url); } catch (e) { rtT = setTimeout(open, retry); return; }
+    var me = ws;
     ws.onopen = function () {
+      if (me !== ws) return;
       retry = 1000;
       raw({ topic: full, event: 'phx_join', join_ref: '1', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false }, access_token: C.SUPABASE_KEY } });
       clearInterval(hb); hb = setInterval(function () { raw({ topic: 'phoenix', event: 'heartbeat', payload: {} }); }, 25000);
     };
     ws.onmessage = function (e) {
+      if (me !== ws) return;
       var m; try { m = JSON.parse(e.data); } catch (x) { return; }
       if (m.event === 'phx_reply' && m.topic === full) setJ(m.payload && m.payload.status === 'ok');
       else if (m.event === 'broadcast' && m.payload) onEvent(m.payload.event, m.payload.payload || {});
       else if (m.event === 'phx_error' || m.event === 'phx_close') setJ(false);
     };
-    ws.onclose = function () { clearInterval(hb); setJ(false); if (!closed) { clearTimeout(rtT); rtT = setTimeout(open, retry); retry = Math.min(retry * 2, 10000); } };
+    ws.onclose = function () { if (me !== ws) return; clearInterval(hb); setJ(false); if (!closed) { clearTimeout(rtT); rtT = setTimeout(open, retry); retry = Math.min(retry * 2, 10000); } };
     ws.onerror = function () { try { ws.close(); } catch (x) {} };
   }
   // HP sering menidurkan websocket saat layar mati: sambung ulang saat aktif lagi
