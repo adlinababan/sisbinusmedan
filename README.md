@@ -40,3 +40,10 @@ Konten mata kuliah dan profil lulusan mengikuti data di repo `sistem-city` (`js/
 Gambar kota diambil dari tampilan SIstem City.
 
 Situs statis tanpa proses build; cukup `python3 -m http.server` untuk mencoba lokal.
+
+## /dt — Digital Transformation + remote HP
+https://sisbinusmedan.vercel.app/dt — 35 slide "Transforming Business Processes with Digital Technology" (gambar dari PDF asli, tanpa perubahan).
+- Saat dibuka muncul QR + kode 4 huruf. Scan dengan HP → `/dt/remote?room=KODE`.
+- Remote HP: Berikutnya/Sebelumnya, pratinjau slide berikutnya, lompat ke slide, laser pointer (geser jari di gambar slide), layar hitam, timer, layar HP tetap menyala.
+- Laptop: ← → / Spasi / clicker, F layar penuh, B layar hitam, R tampilkan QR remote. `?noqr` tanpa QR di awal, `?local=1` uji coba antar-tab.
+- Realtime: Supabase Realtime broadcast (proyek SIstem City), kanal `dt-remote-KODE`.

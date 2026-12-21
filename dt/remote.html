@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#173a86">
+<title>Remote · Digital Transformation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Poppins,Inter,system-ui,sans-serif;background:#eef1fb;color:#1b2440;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+header{display:flex;justify-content:space-between;align-items:center;flex:none}
+header b{font-size:17px;color:#173a86}header b span{color:#f59e2b}
+.st{font-size:12px;font-weight:800;padding:6px 10px;border-radius:99px;background:#fde7e7;color:#c43c35;white-space:nowrap}
+.st.ok{background:#e1f6ea;color:#1b7f47}
+.room{display:flex;gap:8px;flex:none}
+.room input{flex:1;min-width:0;font:800 20px Poppins,system-ui;letter-spacing:.25em;text-transform:uppercase;text-align:center;border:2px solid #cfd8f0;border-radius:14px;padding:8px;background:#fff;color:#173a86}
+.room button{border:0;background:#173a86;color:#fff;font-weight:800;font-size:14px;border-radius:14px;padding:0 16px}
+body.linked .room{display:none}
+.cur{flex:none;background:#fff;border-radius:20px;padding:10px;box-shadow:0 10px 30px rgba(40,60,130,.12)}
+.pad{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#dfe6f7;touch-action:none}
+.pad img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pad .dot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px 3px rgba(255,59,59,.6);display:none}
+.pad .hint{position:absolute;left:8px;top:8px;background:rgba(196,60,53,.92);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;display:none}
+body.laser .pad{outline:3px solid #ff3b3b}
+body.laser .pad .hint{display:block}
+body.blk .pad img{opacity:.25}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}
+.meta b{font-size:16px;color:#173a86;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#6a7593;text-transform:uppercase}
+.timer{flex:none;border:0;border-radius:99px;padding:7px 11px;background:#eef1fb;color:#173a86;font:700 15px Inter,system-ui;font-variant-numeric:tabular-nums}
+.timer.run{background:#173a86;color:#fff}
+.nx{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(40,60,130,.08)}
+.nx img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#dfe6f7}
+.nx small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#6a7593;text-transform:uppercase}
+.nx b{font-size:14px;color:#173a86}
+.sp{flex:1;min-height:0}
+.nav{flex:none;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.nav button{border:0;border-radius:20px;padding:26px 0;font:700 21px Poppins,system-ui;color:#fff;background:#2f5fe8;box-shadow:0 6px 0 #1d3f8f}
+.nav .prev{background:#fff;color:#173a86;box-shadow:0 6px 0 #d7e0f5}
+.tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tools button{border:0;border-radius:14px;padding:13px 4px;font-size:13px;font-weight:800;background:#fff;color:#173a86;box-shadow:0 4px 0 #d7e0f5}
+.tools button.on{background:#ff3b3b;color:#fff;box-shadow:0 4px 0 #a92521}
+.tools button.dark.on{background:#1b2440;box-shadow:0 4px 0 #000}
+button:active{transform:translateY(3px);box-shadow:none!important}
+button:disabled{opacity:.45}
+#grid{position:fixed;inset:0;z-index:10;background:#eef1fb;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+#grid[hidden]{display:none}
+#grid header{margin-bottom:10px}
+#grid header button{border:0;background:#173a86;color:#fff;font-weight:800;border-radius:12px;padding:9px 14px}
+.cells{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.cells button{border:0;background:#fff;border-radius:12px;padding:6px;text-align:left;box-shadow:0 3px 0 #d7e0f5}
+.cells button.on{outline:3px solid #f59e2b}
+.cells img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block;background:#dfe6f7}
+.cells span{display:block;font-size:11px;font-weight:700;color:#173a86;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<header><b>BINUS <span>@Medan</span> · Remote</b><span class="st" id="st">Belum terhubung</span></header>
+<div class="room"><input id="room" maxlength="4" placeholder="KODE" autocomplete="off" autocapitalize="characters"><button id="join">Hubungkan</button></div>
+<div class="cur">
+  <div class="pad" id="pad"><img id="curImg" alt=""><div class="dot" id="dot"></div><div class="hint">Laser: geser jari di sini</div></div>
+  <div class="meta"><div style="min-width:0"><small id="pos">Slide – / –</small><b id="label">Menunggu laptop…</b></div><button class="timer" id="timer" title="Ketuk: mulai/jeda · tahan: reset">⏱ 00:00</button></div>
+</div>
+<div class="nx"><img id="nxImg" alt=""><div><small>Berikutnya</small><b id="nxLabel">–</b></div></div>
+<div class="sp"></div>
+<div class="tools"><button id="laserBtn">🔴 Laser</button><button id="blackBtn" class="dark">⬛ Layar hitam</button><button id="gridBtn">▦ Semua slide</button></div>
+<div class="nav"><button class="prev" id="prev">◀</button><button id="next">Berikutnya ▶</button></div>
+<div id="grid" hidden><header><b>Lompat ke slide</b><button id="closeGrid">Tutup</button></header><div class="cells" id="cells"></div></div>
+<script src="/dt/js/rt.js"></script>
+<script>
+(function () {
+  var D = window.DT, N = D.LABELS.length, cur = -1, black = false, laserOn = false, rt = null, joined = false, gotState = false;
+  var $ = function (s) { return document.getElementById(s); };
+  var q = new URLSearchParams(location.search);
+  var saved = ''; try { saved = localStorage.getItem('dt_remote_room') || ''; } catch (e) {}
+  $('room').value = (q.get('room') || saved).toUpperCase();
+
+  $('cells').innerHTML = D.LABELS.map(function (l, i) {
+    return '<button data-i="' + i + '"><img loading="lazy" src="' + D.thumb(i) + '" alt=""><span>' + (i + 1) + '. ' + l + '</span></button>';
+  }).join('');
+
+  function paint() {
+    var ok = cur >= 0;
+    $('curImg').src = ok ? D.thumb(cur) : '';
+    $('pos').textContent = ok ? 'Slide ' + (cur + 1) + ' / ' + N : 'Slide – / ' + N;
+    $('label').textContent = ok ? D.LABELS[cur] : (joined ? 'Menunggu laptop…' : 'Masukkan kode dari laptop');
+    var n = cur + 1;
+    if (ok && n < N) { $('nxImg').src = D.thumb(n); $('nxImg').style.visibility = ''; $('nxLabel').textContent = (n + 1) + '. ' + D.LABELS[n]; }
+    else { $('nxImg').style.visibility = 'hidden'; $('nxLabel').textContent = ok ? 'Slide terakhir' : '–'; }
+    $('prev').disabled = cur <= 0; $('next').disabled = cur >= N - 1;
+    document.body.classList.toggle('blk', black);
+    $('blackBtn').classList.toggle('on', black);
+    $('laserBtn').classList.toggle('on', laserOn); document.body.classList.toggle('laser', laserOn);
+    [].forEach.call(document.querySelectorAll('.cells button'), function (b) { b.classList.toggle('on', +b.dataset.i === cur); });
+    if (ok && cur + 1 < N) new Image().src = D.thumb(cur + 1);
+  }
+  function status() {
+    var t = !joined ? 'Menyambung…' : gotState ? 'Terhubung' : 'Laptop belum aktif';
+    $('st').textContent = t; $('st').classList.toggle('ok', joined && gotState);
+    document.body.classList.toggle('linked', joined && gotState);
+  }
+
+  var helloT = null;
+  function join() {
+    var room = $('room').value.trim().toUpperCase(); if (room.length !== 4) { $('room').focus(); return; }
+    try { localStorage.setItem('dt_remote_room', room); } catch (e) {}
+    if (rt) rt.close();
+    joined = false; gotState = false; status();
+    rt = D.connect('dt-remote-' + room, function (ev, p) {
+      if (ev === 'state') { gotState = true; cur = p.i; black = !!p.black; paint(); status(); }
+    }, function (ok) {
+      joined = ok; status();
+      clearInterval(helloT);
+      if (ok) { rt.send('cmd', { a: 'hello' }); helloT = setInterval(function () { if (!gotState) rt.send('cmd', { a: 'hello' }); }, 3000); }
+    });
+  }
+  function cmd(a, extra) {
+    if (!rt) return;
+    if (navigator.vibrate) navigator.vibrate(12);
+    var m = extra || {}; m.a = a; rt.send('cmd', m);
+    keepAwake();
+  }
+  function move(d) {
+    if (cur < 0) return;
+    var t = Math.max(0, Math.min(N - 1, cur + d)); if (t === cur) return;
+    cur = t; paint(); cmd(d > 0 ? 'next' : 'prev');
+    if (!running && acc === 0) { t0 = Date.now(); running = true; }
+  }
+
+  $('join').onclick = join;
+  $('room').onkeydown = function (e) { if (e.key === 'Enter') join(); };
+  $('next').onclick = function () { move(1); };
+  $('prev').onclick = function () { move(-1); };
+  $('blackBtn').onclick = function () { black = !black; paint(); cmd('black'); };
+  $('laserBtn').onclick = function () { laserOn = !laserOn; paint(); if (!laserOn) cmd('ptr', { off: true }); };
+  $('gridBtn').onclick = function () { $('grid').hidden = false; var on = document.querySelector('.cells button.on'); if (on) on.scrollIntoView({ block: 'center', inline: 'nearest' }); };
+  $('closeGrid').onclick = function () { $('grid').hidden = true; };
+  $('cells').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; paint(); cmd('go', { i: cur }); $('grid').hidden = true; };
+
+  // laser: geser jari di gambar slide, dikirim maksimal ~15x per detik
+  var lastSend = 0, pend = null, pt = null;
+  function ptr(e) {
+    if (!laserOn) return;
+    e.preventDefault();
+    var r = $('pad').getBoundingClientRect();
+    var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    var d = $('dot'); d.style.display = 'block'; d.style.left = (x * 100) + '%'; d.style.top = (y * 100) + '%';
+    pend = { x: +x.toFixed(4), y: +y.toFixed(4) };
+    var now = Date.now();
+    if (now - lastSend > 66) { lastSend = now; rt && rt.send('cmd', { a: 'ptr', x: pend.x, y: pend.y }); pend = null; }
+    else if (!pt) pt = setTimeout(function () { pt = null; if (pend && rt) { lastSend = Date.now(); rt.send('cmd', { a: 'ptr', x: pend.x, y: pend.y }); pend = null; } }, 70);
+  }
+  $('pad').addEventListener('pointerdown', function (e) { if (!laserOn) { $('gridBtn').onclick(); return; } $('pad').setPointerCapture(e.pointerId); ptr(e); });
+  $('pad').addEventListener('pointermove', function (e) { if (e.buttons || e.pointerType === 'touch') ptr(e); });
+  $('pad').addEventListener('pointerup', function () { $('dot').style.display = 'none'; });
+
+  // timer presentasi
+  var t0 = 0, acc = 0, running = false, press = 0;
+  function el() { return acc + (running ? (Date.now() - t0) / 1000 : 0); }
+  function mmss(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+  setInterval(function () { $('timer').textContent = '⏱ ' + mmss(el()); $('timer').classList.toggle('run', running); }, 500);
+  $('timer').onpointerdown = function () { press = Date.now(); };
+  $('timer').onpointerup = function () {
+    if (Date.now() - press > 700) { running = false; acc = 0; }
+    else if (running) { acc = el(); running = false; } else { t0 = Date.now(); running = true; }
+  };
+
+  // layar HP tetap menyala selama presentasi
+  var lock = null;
+  function keepAwake() { if (lock || !navigator.wakeLock) return; navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }).catch(function () {}); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { lock = null; keepAwake(); if (rt) rt.send('cmd', { a: 'hello' }); } });
+
+  paint(); status();
+  if ($('room').value.length === 4) join();
+})();
+</script>
+</body>
+</html>
