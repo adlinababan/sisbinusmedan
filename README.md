@@ -21,7 +21,7 @@ Materi slide singkat (±15 menit) untuk siswa SMA / calon mahasiswa, ditampilkan
 12. Kekhususan SI BINUS @Medan: Business Automation (RPA) · 4 tahun · S.Kom.
 13. SI di era AI
 14. 10 profil lulusan
-15. Magang & kerja: 5 perusahaan magang terbanyak (grafik batang) + logo perusahaan yang mempekerjakan lulusan SI
+15. Tempat kerja: logo perusahaan yang mempekerjakan lulusan SI
 16. Prestasi mahasiswa: RAFATECH 2025, Makarapreneur 2026, IBPC 2026, FunDev 2026, Global Property 2.0 (IBC 2026)
 17. Cocok untukmu kalau…
 18. Cara main SIstem City
